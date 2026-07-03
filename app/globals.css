@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   ByteBraniacs design system
+   Modern technical SaaS — ink + paper + electric blurple.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --background: 255 255 255;
+  --foreground: 11 11 15;
+  --brand: 99 91 255;
+  --selection: 99 91 255;
+}
+
+* {
+  border-color: theme("colors.line");
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: theme("colors.paper.50");
+  color: theme("colors.ink.DEFAULT");
+  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+}
+
+::selection {
+  background: rgb(var(--selection) / 0.18);
+  color: theme("colors.ink.DEFAULT");
+}
+
+/* Focus ring — consistent, accessible */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid theme("colors.brand.DEFAULT");
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Typography helpers ───────────────────────────────────── */
+.display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: theme("colors.brand.600");
+  font-weight: 600;
+}
+
+.mono-chip {
+  font-family: theme("fontFamily.mono");
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Surfaces ─────────────────────────────────────────────── */
+.surface {
+  background: theme("colors.paper.DEFAULT");
+  border: 1px solid theme("colors.line");
+  border-radius: theme("borderRadius.xl");
+  box-shadow: theme("boxShadow.card");
+}
+
+.surface-ink {
+  background: theme("colors.ink.DEFAULT");
+  color: theme("colors.paper.DEFAULT");
+  border: 1px solid theme("colors.ink.700");
+  border-radius: theme("borderRadius.xl");
+}
+
+/* ── Backgrounds ──────────────────────────────────────────── */
+.bg-dotgrid {
+  background-image: radial-gradient(theme("colors.line") 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(60rem 40rem at 75% -10%, rgb(99 91 255 / 0.10), transparent 60%),
+    radial-gradient(50rem 35rem at 10% 10%, rgb(16 185 129 / 0.08), transparent 55%);
+}
+
+/* ── Gradient text ────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(100deg, #635BFF 0%, #8B7BFF 45%, #10B981 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Reveal-on-scroll (progressive enhancement) ───────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Marquee track ────────────────────────────────────────── */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ── Scrollbar (subtle) ───────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d6dd;
+  border-radius: 999px;
+  border: 2px solid theme("colors.paper.50");
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c2c2cc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
